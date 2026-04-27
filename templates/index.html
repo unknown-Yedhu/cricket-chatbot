@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Fan Engagement Chatbot</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            width: 75%;
+            max-width: 900px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 38px;
+            color: #00ffcc;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #dfe6e9;
+            font-size: 18px;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .main-btn {
+            background: #00b894;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background: #019875;
+            transform: scale(1.05);
+        }
+
+        .reply {
+            background: rgba(255,255,255,0.12);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            line-height: 1.8;
+            white-space: pre-line;
+            border-left: 5px solid #00ffcc;
+        }
+
+        .reply h3 {
+            margin-bottom: 15px;
+            color: #00ffcc;
+        }
+
+        .examples {
+            margin-top: 25px;
+            font-size: 15px;
+            color: #dfe6e9;
+        }
+
+        .examples form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .examples button {
+            background: rgba(255,255,255,0.12);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .examples button:hover {
+            background: #00b894;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🏏 Cricket Fan Engagement Chatbot</h1>
+
+        <p class="subtitle">
+            Get IPL Matches • International Live Scores • Player Stats • Team Details
+        </p>
+
+        <!-- Main Search Form -->
+        <form method="POST">
+            <input
+                type="text"
+                name="message"
+                placeholder="Ask: Today IPL match / International live score / Virat Kohli stats..."
+                required
+            >
+            <button type="submit" class="main-btn">Ask</button>
+        </form>
+
+        <!-- Bot Reply -->
+        {% if reply %}
+        <div class="reply">
+            <h3>🤖 Bot Reply:</h3>
+            <p>{{ reply }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Quick Action Buttons -->
+        <div class="examples">
+            <strong>Try asking:</strong><br><br>
+
+            <form method="POST">
+                <button type="submit" name="message" value="Today IPL match">
+                    Today IPL match
+                </button>
+
+                <button type="submit" name="message" value="International match today">
+                    International match today
+                </button>
+
+                <button type="submit" name="message" value="Live score">
+                    Live score
+                </button>
+
+                <button type="submit" name="message" value="Virat Kohli stats">
+                    Virat Kohli stats
+                </button>
+
+                <button type="submit" name="message" value="RCB team details">
+                    RCB team details
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
